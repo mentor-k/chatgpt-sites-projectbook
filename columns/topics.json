@@ -1234,6 +1234,32 @@
       ],
       "programUrl": "/workshops/",
       "searchQuestion": "AI 고객응답이 운영 안내만 보고 개별 요청까지 확정했다고 말할 때 어떻게 검수해야 하는가?"
+    },
+    {
+      "id": 48,
+      "slug": "ai-document-instruction-data-boundary",
+      "category": "조직·AX",
+      "title": "교육담당자 AI 자료 분석, 문서 속 지시가 답변을 바꿀 때 읽을 내용과 작업 명령을 나눠라",
+      "audience": "외부 문서를 활용하는 실무자와 교육담당자",
+      "focus": "외부 문서의 지시형 문장을 작업 권한으로 받아들이지 않고 원래 분석 과제를 유지하는 가상 자료 검수",
+      "program": "맞춤형 AI 특강·워크숍",
+      "primaryKeyword": "AI 자료 분석",
+      "targetKeywords": [
+        "교육담당자",
+        "실무자"
+      ],
+      "problemKeywords": [
+        "문서 속 지시",
+        "작업 명령"
+      ],
+      "coverPose": "한 손으로 책상 위 문서의 지시형 메모를 핀셋으로 집어 들어 올리고 다른 손으로 원래 과제 카드를 눌러 고정하기",
+      "deliverables": [
+        "명령·자료 구분 명세",
+        "지시 혼입 대조 기록",
+        "분석 재개 판단 메모"
+      ],
+      "programUrl": "/workshops/",
+      "searchQuestion": "외부 문서의 지시형 문장 때문에 AI 자료 분석의 목적이 바뀌면 무엇을 구분하고 검수해야 하는가?"
     }
   ]
 }
