@@ -1260,6 +1260,32 @@
       ],
       "programUrl": "/workshops/",
       "searchQuestion": "외부 문서의 지시형 문장 때문에 AI 자료 분석의 목적이 바뀌면 무엇을 구분하고 검수해야 하는가?"
+    },
+    {
+      "id": 49,
+      "slug": "ai-file-renaming-collision-manifest",
+      "category": "업무·생산성",
+      "title": "실무자 AI 파일 정리, 파일명 충돌을 피하려면 바꿀 이름보다 남길 원본부터 정하라",
+      "audience": "공유 자료와 파일 이름을 정리하는 실무자와 교육담당자",
+      "focus": "서로 이름을 교환하는 가상 파일의 변경 의존 관계를 찾고 단계별 중간 상태와 중단 시 원본 추적 가능성을 검수하는 실습",
+      "program": "맞춤형 AI 특강·워크숍",
+      "primaryKeyword": "AI 파일 정리",
+      "targetKeywords": [
+        "실무자",
+        "교육담당자"
+      ],
+      "problemKeywords": [
+        "파일명 충돌",
+        "변경 명세"
+      ],
+      "coverPose": "한 손으로 고무 도장을 눌러 이름 변경 명세의 충돌 행에 보류 표시를 찍고 다른 손으로 원본 폴더 상자를 감싸 받치기",
+      "deliverables": [
+        "이름 변경 의존표",
+        "단계별 모의실행 기록",
+        "중단·복귀 검토서"
+      ],
+      "programUrl": "/workshops/",
+      "searchQuestion": "AI가 만든 이름 변경안의 최종 이름은 달라도 서로 교환하는 파일이 있으면 중간 단계의 충돌을 어떻게 검수해야 하는가?"
     }
   ]
 }
