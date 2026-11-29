@@ -27,11 +27,71 @@
       document.body.appendChild(overlay);form.elements.email.focus();
     });
   };
+  const wirePasswordChange=()=>{
+    const form=document.getElementById('secureAdminChangePassword');
+    const fields=document.getElementById('secureAdminChangeInputs');
+    const verification=document.getElementById('secureAdminVerification');
+    const send=document.getElementById('secureAdminSendCode');
+    const status=document.getElementById('secureAdminPasswordStatus');
+    if(!form||!fields||!verification||!send||!status)return;
+    const {currentPassword,newPassword,repeatPassword,verificationCode}=form.elements;
+    let busy=false;
+    const note=text=>{status.textContent=text};
+    const lock=on=>{busy=on;fields.disabled=on};
+    const clearPasswords=()=>{currentPassword.value='';newPassword.value='';repeatPassword.value=''};
+    const showVerification=()=>{verification.hidden=false;verificationCode.required=true};
+    fields.disabled=false;
+    send.addEventListener('click',async()=>{
+      if(busy||verification.hidden)return;
+      lock(true);note('관리자 계정을 확인하는 중입니다.');
+      try{
+        if(!await window.AIWITH_SUPABASE.getAdminUser()){note('관리자 계정으로 다시 로그인해 주세요.');return}
+        const {error}=await client.auth.reauthenticate();
+        if(error){note('확인 코드를 보내지 못했습니다. 잠시 후 다시 시도해 주세요.');return}
+        verificationCode.value='';
+        note('관리자 이메일로 확인 코드를 보냈습니다.');
+      }catch{note('인증 서비스에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.')}
+      finally{lock(false)}
+      if(!verification.hidden)verificationCode.focus();
+    });
+    form.addEventListener('submit',async event=>{
+      event.preventDefault();
+      if(busy)return;
+      const current=currentPassword.value,next=newPassword.value,repeat=repeatPassword.value;
+      const nonce=verificationCode.value.trim();
+      if(!current){note('현재 비밀번호를 입력해 주세요.');currentPassword.focus();return}
+      if([...next].length<10){note('새 비밀번호는 10자 이상이어야 합니다.');newPassword.focus();return}
+      if(next!==repeat){note('새 비밀번호와 확인 값이 일치하지 않습니다.');repeatPassword.focus();return}
+      if(next===current){note('현재 비밀번호와 다른 비밀번호를 입력해 주세요.');newPassword.focus();return}
+      if(!verification.hidden&&!nonce){note('관리자 이메일로 받은 확인 코드를 입력해 주세요.');verificationCode.focus();return}
+      lock(true);note('비밀번호를 변경하는 중입니다.');
+      try{
+        const user=await window.AIWITH_SUPABASE.getAdminUser();
+        if(!user){note('관리자 계정으로 다시 로그인해 주세요.');return}
+        const {data,error}=await client.auth.updateUser({password:next,current_password:current,...(!verification.hidden&&nonce?{nonce}:{})});
+        if(error){
+          if(error.code==='reauthentication_needed'||error.code==='reauthentication_not_valid'){
+            showVerification();verificationCode.value='';
+            note(error.code==='reauthentication_needed'?'추가 확인이 필요합니다. 이메일로 확인 코드를 받은 뒤 다시 입력해 주세요.':'확인 코드가 올바르지 않거나 만료됐습니다. 새 코드를 받아 주세요.');
+            return;
+          }
+          if(error.code==='invalid_credentials'||error.code==='invalid_current_password'){note('현재 비밀번호를 확인해 주세요.');return}
+          if(error.code==='weak_password'||error.code==='same_password'){note('인증 서비스의 비밀번호 보안 기준을 충족하는 다른 비밀번호를 입력해 주세요.');return}
+          note('비밀번호 변경을 완료하지 못했습니다. 현재 비밀번호와 관리자 로그인 상태를 확인해 주세요.');
+          return;
+        }
+        if(data?.user?.id!==user.id){note('변경 결과를 확인하지 못했습니다. 관리자 로그인 상태를 확인해 주세요.');return}
+        form.reset();verification.hidden=true;verificationCode.required=false;
+        note('관리자 비밀번호를 변경했습니다.');
+      }catch{note('인증 서비스에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.')}
+      finally{clearPasswords();lock(false)}
+    });
+  };
   let lastActivity=Date.now(),ready=false;
   const logout=async()=>{root.style.visibility='hidden';await client?.auth.signOut({scope:'local'});location.replace('/admin/')};
   window.AIWITH_ADMIN_READY=gate().then(allowed=>{
     if(!allowed){location.replace('/');return false}
-    ready=true;root.style.visibility='visible';
+    ready=true;root.style.visibility='visible';wirePasswordChange();
     document.getElementById('secureAdminSignOut')?.addEventListener('click',logout);
     ['pointerdown','keydown'].forEach(type=>document.addEventListener(type,()=>{lastActivity=Date.now()},{passive:true}));
     setInterval(()=>{if(ready&&Date.now()-lastActivity>30*60*1000)logout()},60000);
