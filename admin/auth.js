@@ -41,6 +41,20 @@
     const clearPasswords=()=>{currentPassword.value='';newPassword.value='';repeatPassword.value=''};
     const showVerification=()=>{verification.hidden=false;verificationCode.required=true};
     fields.disabled=false;
+    const open=document.getElementById('secureAdminOpenPassword');
+    const panel=document.getElementById('admin-password');
+    const heading=document.getElementById('admin-password-title');
+    if(open&&panel&&heading){
+      const openPassword=()=>{
+        document.querySelectorAll('.admin-view').forEach(view=>view.classList.toggle('active',view===panel));
+        document.querySelectorAll('[data-admin-tab]').forEach(button=>button.classList.toggle('active',button.dataset.adminTab==='password'));
+        panel.scrollIntoView({block:'start'});
+        heading.focus({preventScroll:true});
+      };
+      open.disabled=false;
+      open.addEventListener('click',openPassword);
+      if(window.location.hash==='#admin-password')openPassword();
+    }
     send.addEventListener('click',async()=>{
       if(busy||verification.hidden)return;
       lock(true);note('관리자 계정을 확인하는 중입니다.');
