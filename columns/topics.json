@@ -1312,6 +1312,32 @@
       ],
       "programUrl": "/workshops/",
       "searchQuestion": "AI 역할극이 쉽게 합의로 끝날 때 어떻게 선택의 후속 결과와 재선택 이유를 연습하게 할 수 있는가?"
+    },
+    {
+      "id": 51,
+      "slug": "ai-chart-axis-interpretation",
+      "category": "웹·콘텐츠",
+      "title": "홍보 담당자 AI 그래프, 잘린 축이 차이를 키울 때 눈금과 해석을 함께 고쳐라",
+      "audience": "데이터 기반 홍보물을 만드는 홍보 담당자와 교육담당자",
+      "focus": "편집본과 매체별 배포 파일의 축·단위 보존을 대조하고 동일 눈금 비교본을 바탕으로 해석 문장을 다시 검토하는 실습",
+      "program": "맞춤형 AI 특강·워크숍",
+      "primaryKeyword": "AI 그래프",
+      "targetKeywords": [
+        "홍보 담당자",
+        "교육담당자"
+      ],
+      "problemKeywords": [
+        "잘린 축",
+        "동일 눈금"
+      ],
+      "coverPose": "한 손으로 T자 자를 그래프의 가로 기준선에 대고 다른 손으로 세로 눈금 띠를 아래로 늘려 0을 드러내기",
+      "deliverables": [
+        "축·단위 명세",
+        "동일 눈금 비교본",
+        "해석 문장 수정 기록"
+      ],
+      "programUrl": "/workshops/",
+      "searchQuestion": "AI 그래프의 잘린 축이나 배포 이미지에서 사라진 눈금·단위를 어떻게 찾고 홍보 문장까지 함께 검토해야 하는가?"
     }
   ]
 }
