@@ -1338,6 +1338,32 @@
       ],
       "programUrl": "/workshops/",
       "searchQuestion": "AI 그래프의 잘린 축이나 배포 이미지에서 사라진 눈금·단위를 어떻게 찾고 홍보 문장까지 함께 검토해야 하는가?"
+    },
+    {
+      "id": 52,
+      "slug": "ai-schedule-transition-time",
+      "category": "조직·AX",
+      "title": "실무자 AI 일정 조정, 이동시간이 빠졌다면 회의 사이의 빈칸부터 다시 계산하라",
+      "audience": "회의와 외근 일정을 조율하는 실무자와 교육담당자",
+      "focus": "회의 시각이 겹치지 않아도 이동·준비 시간이 부족한 가상 일정에서 참석 가능 시각을 계산하고 조정안을 설명하는 실습",
+      "program": "맞춤형 AI 특강·워크숍",
+      "primaryKeyword": "AI 일정 조정",
+      "targetKeywords": [
+        "실무자",
+        "교육담당자"
+      ],
+      "problemKeywords": [
+        "이동시간",
+        "준비 시간"
+      ],
+      "coverPose": "한 손으로 바퀴 달린 작은 이동 블록을 두 회의 카드 사이에 밀고 다른 손으로 다음 회의 카드를 뒤로 옮기기",
+      "deliverables": [
+        "일정 전환 조건표",
+        "참석 가능 시각 계산본",
+        "조정안 설명 메모"
+      ],
+      "programUrl": "/workshops/",
+      "searchQuestion": "AI 일정 조정에서 회의가 겹치지 않는데도 참석하기 어려울 때 이동시간과 준비 시간을 어떻게 반영하는가?"
     }
   ]
 }
