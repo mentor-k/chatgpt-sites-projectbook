@@ -1364,6 +1364,32 @@
       ],
       "programUrl": "/workshops/",
       "searchQuestion": "AI 일정 조정에서 회의가 겹치지 않는데도 참석하기 어려울 때 이동시간과 준비 시간을 어떻게 반영하는가?"
+    },
+    {
+      "id": 53,
+      "slug": "ai-alt-text-observation-judgment",
+      "category": "웹·콘텐츠",
+      "title": "강사 AI 대체텍스트, 그림 설명에 정답이 섞일 때 관찰 정보와 판정을 나눠라",
+      "audience": "그림 기반 실습 자료를 만드는 강사와 교육담당자",
+      "focus": "AI가 작성한 대체텍스트에서 관찰 가능한 정보와 학습자가 내려야 할 판정을 구분하고 동일한 과제의 판단 기회를 보존하는 실습",
+      "program": "맞춤형 AI 특강·워크숍",
+      "primaryKeyword": "AI 대체텍스트",
+      "targetKeywords": [
+        "강사",
+        "교육담당자"
+      ],
+      "problemKeywords": [
+        "그림 설명",
+        "정답이 섞일 때"
+      ],
+      "coverPose": "양손으로 탁상 그림 프레임을 돌려 뒷면의 짧은 관찰 설명 카드를 학습자 쪽으로 보여주기",
+      "deliverables": [
+        "이미지 역할 명세",
+        "관찰·판정 분리 초안",
+        "과제 동등성 검토 기록"
+      ],
+      "programUrl": "/workshops/",
+      "searchQuestion": "강사가 만든 AI 대체텍스트의 그림 설명에 정답이 섞일 때 필요한 관찰 정보와 학습자의 판단을 어떻게 나누는가?"
     }
   ]
 }
