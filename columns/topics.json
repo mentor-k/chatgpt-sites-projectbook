@@ -1390,6 +1390,32 @@
       ],
       "programUrl": "/workshops/",
       "searchQuestion": "강사가 만든 AI 대체텍스트의 그림 설명에 정답이 섞일 때 필요한 관찰 정보와 학습자의 판단을 어떻게 나누는가?"
+    },
+    {
+      "id": 54,
+      "slug": "ai-completion-rate-pooling",
+      "category": "조직·AX 실무",
+      "title": "교육담당자 AI 이수율 집계, 반별 비율을 평균 내기 전에 합칠 인원부터 맞춰라",
+      "audience": "반별 교육 운영 결과를 취합하는 교육담당자와 HRD 실무자",
+      "focus": "인원이 다른 반의 이수율을 단순 평균한 결과와 전체 인원 기준 결과를 구별하고 반 분할·재결합 검산으로 집계 단위와 포함 범위를 확인하는 실습",
+      "program": "맞춤형 AI 특강·워크숍",
+      "primaryKeyword": "AI 이수율 집계",
+      "targetKeywords": [
+        "교육담당자",
+        "HRD 실무자"
+      ],
+      "problemKeywords": [
+        "반별 비율",
+        "단순 평균"
+      ],
+      "coverPose": "양손으로 크기가 다른 두 묶음의 파란 인원 토큰을 넓은 집계 트레이 안으로 모으기",
+      "deliverables": [
+        "이수 집계 단위 명세",
+        "분자·분모 연결 집계표",
+        "반 분할·재결합 검산 기록"
+      ],
+      "programUrl": "/workshops/",
+      "searchQuestion": "인원이 다른 반의 이수율을 AI로 취합할 때 전체 이수율은 어떻게 검산하는가?"
     }
   ]
 }
