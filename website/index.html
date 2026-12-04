@@ -15,6 +15,24 @@
     .pdf-slide-status{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:#617087;font-size:12px;background:linear-gradient(135deg,#f7fafc,#eef4fb);pointer-events:none}
     .pdf-slide-status[hidden]{display:none}
     .lecture-content-protected,.lecture-content-protected canvas,.lecture-content-protected img{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none}
+
+    .design-reference-jump{display:inline-block;margin:0 0 6px;color:#234ea8;font-weight:750;text-decoration:underline;text-underline-offset:.2em}
+    #design-resources{max-width:1320px;margin:0 auto;padding:clamp(38px,6vw,74px) clamp(18px,4vw,40px);scroll-margin-top:100px}
+    #design-resources h2{font-size:clamp(1.6rem,4vw,2.25rem);line-height:1.2;letter-spacing:-.05em;margin:0 0 12px}
+    #design-resources h3{font-size:1.125rem;margin:0 0 8px}
+    #design-resources p,#design-resources li{font-size:1rem;line-height:1.65;color:#374962;overflow-wrap:anywhere}
+    #design-resources .reference-intro{max-width:52rem;margin:0 0 22px}
+    #design-resources .reference-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    #design-resources .reference-group,#design-resources .reference-practice{min-width:0;background:#fff;border:1px solid #dce5f3;border-radius:18px;padding:clamp(16px,2.5vw,26px)}
+    #design-resources .reference-group ul,#design-resources .reference-practice ol{padding-inline-start:1.25em;margin:0}
+    #design-resources li+li{margin-top:10px}
+    #design-resources a{color:#234ea8;text-decoration:underline;text-underline-offset:.2em;font-weight:750}
+    #design-resources a:focus-visible,#design-resources summary:focus-visible,.design-reference-jump:focus-visible{outline:2px solid #2459ce;outline-offset:4px;border-radius:3px}
+    #design-resources .reference-practice{margin-top:14px;background:#eff5ff}
+    #design-resources summary{margin-top:14px;font-size:1rem;font-weight:750;cursor:pointer}
+    #design-resources .reference-prompt{background:#fff;padding:14px 16px;border-radius:12px;margin:10px 0 0}
+    #design-resources .reference-note{font-size:.875rem;margin:14px 0 0}
+    @media(max-width:850px){#design-resources .reference-groups{grid-template-columns:1fr}}
   </style>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <!-- aiwith-discovery:start -->
@@ -53,6 +71,7 @@
           <div class="hero-actions">
             <button class="primary-button" id="startCourse">실전 강의 시작하기 <span>→</span></button>
           </div>
+          <a class="design-reference-jump" href="#design-resources">랜딩페이지 디자인 참고자료 보기</a>
           <div class="hero-proof">
             <div><strong>69</strong><span>학습 슬라이드</span></div>
             <div><strong>6</strong><span>제작 단계</span></div>
@@ -96,6 +115,51 @@
           <button class="tool-card project" data-tool="Project"><span class="tool-number">01</span><strong>Project</strong><small>자료·지침·결정사항을 모으는 기준점</small><em>기준 만들기 →</em></button>
           <button class="tool-card work" data-tool="Work"><span class="tool-number">02</span><strong>Work</strong><small>방문자·페이지·기능을 기획하고 개발</small><em>작업 지시하기 →</em></button>
           <button class="tool-card sites" data-tool="Sites"><span class="tool-number">03</span><strong>Sites</strong><small>실제 화면을 검수하고 수정·오픈</small><em>결과 확인하기 →</em></button>
+        </div>
+      </section>
+
+
+      <section id="design-resources" aria-labelledby="design-resources-title">
+        <p class="eyebrow">DESIGN REFERENCE LAB</p>
+        <h2 id="design-resources-title">랜딩페이지 디자인 참고자료와 실습</h2>
+        <p class="reference-intro">다른 사이트의 화면을 베끼지 말고, 방문자가 무엇을 먼저 보고 어디서 신청하는지 읽어 보세요. 같은 목적의 사례 두 개를 고르고, 각 사례에서 내 페이지에 가져올 설계 원칙을 하나씩 적습니다.</p>
+        <div class="reference-groups">
+          <div class="reference-group">
+            <h3>1. 실제 화면에서 구조 찾기</h3>
+            <ul>
+              <li><a href="https://land-book.com/">Landbook</a> · 업종과 스타일이 비슷한 사례의 첫 화면과 섹션 순서를 비교합니다. 일부 기능은 Pro입니다.</li>
+              <li><a href="https://recent.design/">Recent</a> · Web·Branding·Motion 분류에서 타이포그래피, 색, 움직임의 방향을 찾습니다.</li>
+              <li><a href="https://landdding.com/about">Landdding</a> · SaaS, AI 서비스, 에이전시, 포트폴리오 사례에서 첫 문장과 신청 버튼의 관계를 살펴봅니다.</li>
+              <li><a href="https://www.lapa.ninja/">Lapa Ninja</a> · 교육·서비스 등 분야별 사례를 찾고 첫 화면, 가격표, 하단의 구성 차이를 비교합니다.</li>
+            </ul>
+          </div>
+          <div class="reference-group">
+            <h3>2. 내 페이지 초안 만들기</h3>
+            <ul>
+              <li><a href="https://motionsites.ai/">MotionSites</a> · 웹페이지, 첫 화면, 애니메이션 구역용 AI 프롬프트가 있습니다. 무료·유료 항목이 섞여 있으니 개별 이용 조건을 확인합니다.</li>
+              <li><a href="https://onepagelove.com/">One Page Love</a> · 한 페이지 사이트와 FAQ·후기·문의 등 섹션 사례를 따로 볼 수 있습니다. 템플릿은 가격과 라이선스를 확인합니다.</li>
+            </ul>
+          </div>
+          <div class="reference-group">
+            <h3>3. 공개할 화면 점검하기</h3>
+            <ul>
+              <li><a href="https://pagespeed.web.dev/">Google PageSpeed Insights</a> · 실제 공개 주소를 넣어 모바일 성능의 개선 항목을 확인합니다.</li>
+              <li><a href="https://www.w3.org/WAI/test-evaluate/preliminary/">W3C 접근성 기본 점검</a> · 글자 대비, 이미지 대체텍스트, 키보드 이동, 입력란 이름을 확인합니다. 이 점검만으로 접근성 충족을 보장하지는 않습니다.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="reference-practice">
+          <h3>10분 실습 · 작은 공방의 체험 신청 페이지</h3>
+          <ol>
+            <li><strong>2분:</strong> 참고 페이지 두 개에서 첫 문장, 정보 순서, 주요 버튼을 비교합니다.</li>
+            <li><strong>5분:</strong> 처음 오는 손님이 대상·가격·소요 시간·장소를 알고 신청할 수 있도록 내 페이지 초안을 만듭니다.</li>
+            <li><strong>3분:</strong> 스마트폰에서 가로 스크롤 없이 읽히는지, 신청 버튼과 문의 경로가 실제로 열리는지 확인합니다.</li>
+          </ol>
+          <details>
+            <summary>Work에 붙여 넣을 예시 프롬프트</summary>
+            <p class="reference-prompt">[대상]이 [체험 또는 서비스]를 이해하고 [예약/문의 중 하나]를 할 수 있는 한국어 랜딩페이지를 설계해 주세요. 제가 준 참고 링크 두 개에서 화면 구조의 장점만 설명하고, 이미지·문구·로고·코드는 복제하지 마세요. 첫 화면에 대상과 혜택, 하나의 주요 버튼을 배치하고, 가격·소요 시간·장소·자주 묻는 질문은 확인된 정보만 적으세요. 미확정 내용은 ‘확인 필요’라고 표시하세요. 모바일과 키보드로 읽고 이동할 수 있게 하고, 장식용 움직임을 줄여도 같은 정보를 얻도록 설계해 주세요.</p>
+          </details>
+          <p class="reference-note">외부 자료의 이용 조건은 바뀔 수 있습니다. 템플릿·이미지·폰트는 적용 전 사용 범위를 확인하세요. 링크 및 제공 기능 확인: 2026년 12월.</p>
         </div>
       </section>
 
