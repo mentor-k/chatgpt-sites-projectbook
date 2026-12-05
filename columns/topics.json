@@ -1416,6 +1416,32 @@
       ],
       "programUrl": "/workshops/",
       "searchQuestion": "인원이 다른 반의 이수율을 AI로 취합할 때 전체 이수율은 어떻게 검산하는가?"
+    },
+    {
+      "id": 55,
+      "slug": "ai-caption-negation-boundary",
+      "category": "웹·콘텐츠",
+      "title": "홍보 담당자 AI 자막 편집, 부정어가 다음 장면으로 밀릴 때 판단 단위를 붙여라",
+      "audience": "안내·홍보 영상을 만드는 홍보 담당자와 교육 콘텐츠 담당자",
+      "focus": "부정어가 다음 자막으로 떨어진 가상 영상에서 한 판단을 이루는 문구를 함께 배치하고 최종 내보내기 영상에서 의미와 시점을 확인하는 실습",
+      "program": "맞춤형 AI 특강·워크숍",
+      "primaryKeyword": "AI 자막 편집",
+      "targetKeywords": [
+        "홍보 담당자",
+        "교육 콘텐츠 담당자"
+      ],
+      "problemKeywords": [
+        "부정어",
+        "다음 장면"
+      ],
+      "coverPose": "한 손으로 편집용 조그 다이얼을 돌리고 다른 손으로 두 자막 조각 사이에 연결 클립을 끼우기",
+      "deliverables": [
+        "의미 단위 자막 명세",
+        "원음·자막 경계 대조표",
+        "최종 재생 검수 기록"
+      ],
+      "programUrl": "/workshops/",
+      "searchQuestion": "부정어가 다음 장면으로 넘어간 AI 자막을 어떻게 편집하고 검수하는가?"
     }
   ]
 }
