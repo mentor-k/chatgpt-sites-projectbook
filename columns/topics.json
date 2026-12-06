@@ -1442,6 +1442,32 @@
       ],
       "programUrl": "/workshops/",
       "searchQuestion": "부정어가 다음 장면으로 넘어간 AI 자막을 어떻게 편집하고 검수하는가?"
+    },
+    {
+      "id": 56,
+      "slug": "ai-feedback-revision-choice",
+      "category": "조직·AX 교육",
+      "title": "강사 AI 피드백, 수정본만 복사하는 실습은 선택 이유를 남기게 하라",
+      "audience": "직무 실습을 설계하는 강사와 기업·기관 교육담당자",
+      "focus": "AI가 제안한 수정본을 그대로 채택하기보다 원래 과제의 기준으로 채택·보류 이유를 설명하고 도움을 덜어 낸 재작성에서 적용 여부를 확인하는 실습",
+      "program": "맞춤형 AI 특강·워크숍",
+      "primaryKeyword": "AI 피드백",
+      "targetKeywords": [
+        "강사",
+        "교육담당자"
+      ],
+      "problemKeywords": [
+        "수정본만 복사",
+        "선택 이유"
+      ],
+      "coverPose": "한 손으로 완성 답안이 든 탁상 서랍을 닫고 다른 손으로 빈 수정 이유 카드를 학습자에게 건네기",
+      "deliverables": [
+        "피드백 요청 범위표",
+        "수정 선택 기록",
+        "독립 재작성본"
+      ],
+      "programUrl": "/workshops/",
+      "searchQuestion": "AI가 고쳐 준 답안을 복사하는 실습을 학습자의 판단과 재작성으로 어떻게 바꾸는가?"
     }
   ]
 }
