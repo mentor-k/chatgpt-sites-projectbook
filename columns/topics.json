@@ -1468,6 +1468,32 @@
       ],
       "programUrl": "/workshops/",
       "searchQuestion": "AI가 고쳐 준 답안을 복사하는 실습을 학습자의 판단과 재작성으로 어떻게 바꾸는가?"
+    },
+    {
+      "id": 57,
+      "slug": "ai-survey-two-judgments",
+      "category": "조직·AX 교육",
+      "title": "교육담당자 AI 설문 설계, 한 응답에 두 평가가 묶이면 답할 사람의 경로를 나눠라",
+      "audience": "교육 만족도와 개선 의견을 조사하는 기업·기관 교육담당자와 강사",
+      "focus": "자료 수신과 이해 등 평가별 경험 범위가 다른 설문에서 응답 대상과 문항 표시 경로를 나누고 가상 역할 카드로 화면 이동을 검토하는 실습",
+      "program": "맞춤형 AI 특강·워크숍",
+      "primaryKeyword": "AI 설문 설계",
+      "targetKeywords": [
+        "교육담당자",
+        "강사"
+      ],
+      "problemKeywords": [
+        "두 평가",
+        "한 응답"
+      ],
+      "coverPose": "양손으로 절취선이 있는 긴 설문 카드를 좌우로 떼어 두 질문 카드로 나누기",
+      "deliverables": [
+        "경험·문항 배정표",
+        "응답 경로 설계안",
+        "역할별 화면 검토 기록"
+      ],
+      "programUrl": "/workshops/",
+      "searchQuestion": "두 평가의 경험자가 다를 때 AI 설문 문항과 응답 경로를 어떻게 설계하는가?"
     }
   ]
 }
