@@ -1520,6 +1520,32 @@
       ],
       "programUrl": "/workshops/",
       "searchQuestion": "같은 장비의 기록을 병합한 뒤 늘어난 행을 실제 대여와 점검의 대응으로 읽어도 되는가?"
+    },
+    {
+      "id": 59,
+      "slug": "ai-analogy-review-dependencies",
+      "category": "웹·콘텐츠 교육",
+      "title": "강사 AI 비유 설명, 검토 순서가 왜곡될 때 릴레이에 없는 동시 작업을 되찾아라",
+      "audience": "업무 절차를 교육자료로 만드는 사내강사와 교육담당자",
+      "focus": "릴레이 비유가 독립된 검토를 순차 작업으로 바꾸는 가상 설명자료를 검토하고, 착수 조건과 완료 조건을 분리해 비유의 채택 범위를 결정하는 실습",
+      "program": "맞춤형 AI 특강·워크숍",
+      "primaryKeyword": "AI 비유 설명",
+      "targetKeywords": [
+        "강사",
+        "교육담당자"
+      ],
+      "problemKeywords": [
+        "검토 순서",
+        "동시 작업"
+      ],
+      "coverPose": "한 손으로 릴레이 바통 모형을 탁상 받침대에 내려놓고 다른 손으로 두 갈래 검토 경로가 그려진 투명판을 들어 올리기",
+      "deliverables": [
+        "검토 착수·완료 조건표",
+        "비유 채택 범위 메모",
+        "설명자료 의존관계 검수본"
+      ],
+      "programUrl": "/workshops/",
+      "searchQuestion": "AI가 만든 릴레이 비유 때문에 검토 순서가 바뀔 때 강사는 무엇을 기준으로 설명자료를 고쳐야 하는가?"
     }
   ]
 }
