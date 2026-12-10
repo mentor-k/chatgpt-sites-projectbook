@@ -10,6 +10,10 @@ practice=dict((a[0],a[1:]) for a in (s.split('|') for s in P('scripts/aiwith-car
 items=feed['items']
 assert len(items)==len(practice)==len({x['id'] for x in items})
 assert set(practice)=={i['id'] for i in items}
+override_path=P('scripts/aiwith-cardnews-summary-overrides.tsv')
+summary_overrides=dict(line.split('|', 1) for line in override_path.read_text().splitlines() if line.strip())
+assert set(summary_overrides) <= set(practice)
+
 board=P('cardnews/index.html')
 existing=board.read_text()
 csp=re.search(r'<meta http-equiv="Content-Security-Policy"[^>]+>',existing)[0]
@@ -58,7 +62,9 @@ categories={}
 for row in items:
  id=row['id']; assert re.fullmatch('[a-z0-9-]+',id)
  assert row['status']=='published' and row['body'].strip() and row['summary'].strip()
- title=row['title']; summary=clean(row['summary']); alt=row['alt']
+ title=row['title']; summary=clean(summary_overrides.get(id,row['summary'])); alt=row['alt']
+ if not re.search(r'[.!?。][”’")]*$',summary):
+  raise ValueError(f'Incomplete preview sentence: {id}')
  img=safe_media(row['image']); origin=safe_origin(row['canonicalUrl'])
  original=row['sourceCreatedAt'][:10]
  unit=category(row['category'].replace(' ',''));categories[unit]=categories.get(unit,0)+1
