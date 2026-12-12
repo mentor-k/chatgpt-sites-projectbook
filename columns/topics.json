@@ -1572,6 +1572,32 @@
       ],
       "programUrl": "/workshops/",
       "searchQuestion": "AI로 만든 QR 안내의 인쇄물과 도착 페이지가 다를 때 무엇을 검수해야 하는가?"
+    },
+    {
+      "id": 61,
+      "slug": "ai-csv-field-roundtrip",
+      "category": "조직·AX 교육",
+      "title": "실무자 AI CSV 저장, 쉼표로 열이 갈라지면 원문을 지키며 되읽어라",
+      "audience": "문자열이 포함된 업무 표를 CSV로 전달하는 실무자와 교육담당자",
+      "focus": "값 안의 쉼표를 삭제하지 않고 지정한 읽기 조건에서 원문과 되읽은 값을 대조하는 가상 데이터 인수인계 실습",
+      "program": "맞춤형 AI 특강·워크숍",
+      "primaryKeyword": "AI CSV 저장",
+      "targetKeywords": [
+        "실무자",
+        "교육담당자"
+      ],
+      "problemKeywords": [
+        "쉼표",
+        "열이 갈라지면"
+      ],
+      "coverPose": "한 손으로 탁상 링 바인더의 금속 고리를 열고 다른 손으로 쉼표 문구 카드가 든 투명 속지를 끼우기",
+      "deliverables": [
+        "CSV 읽기·쓰기 조건 명세",
+        "필드 보존 시험표",
+        "되읽기 대조 기록"
+      ],
+      "programUrl": "/workshops/",
+      "searchQuestion": "AI CSV 저장 뒤 쉼표로 열이 갈라지면 원문을 지키면서 무엇을 확인해야 하는가?"
     }
   ]
 }
