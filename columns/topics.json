@@ -1598,6 +1598,32 @@
       ],
       "programUrl": "/workshops/",
       "searchQuestion": "AI CSV 저장 뒤 쉼표로 열이 갈라지면 원문을 지키면서 무엇을 확인해야 하는가?"
+    },
+    {
+      "id": 62,
+      "slug": "ai-rubric-criterion-evidence",
+      "category": "조직·AX 교육",
+      "title": "강사 AI 평가표, 총점이 같아도 보완할 기준은 다르게 읽어라",
+      "audience": "과제 평가와 보완 실습을 설계하는 강사와 교육담당자",
+      "focus": "같은 총점의 가상 과제에서 기준별 근거를 분리해 서로 다른 보완 과제를 설계하는 형성평가 실습",
+      "program": "맞춤형 AI 특강·워크숍",
+      "primaryKeyword": "AI 평가표",
+      "targetKeywords": [
+        "강사",
+        "교육담당자"
+      ],
+      "problemKeywords": [
+        "총점",
+        "보완할 기준"
+      ],
+      "coverPose": "양손으로 총점 가림판을 들어 올려 아래에 놓인 기준별 평가 카드를 드러내기",
+      "deliverables": [
+        "기준·수준 설명표",
+        "판정·근거 연결표",
+        "기준별 보완 과제안"
+      ],
+      "programUrl": "/workshops/",
+      "searchQuestion": "강사는 AI 평가표의 총점이 같은 과제에서 어떤 근거로 보완할 기준을 정해야 하는가?"
     }
   ]
 }
