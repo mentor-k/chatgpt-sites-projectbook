@@ -11,7 +11,7 @@ document.addEventListener("click", async (ev) => {
 });
 for (const area of document.querySelectorAll('.bp-prompt textarea[id^="p"],#beginner-step-text')) {
   if (!area.defaultValue.trim()) continue;
-  const kind=location.pathname.includes('/rnd-')?'연구·R&D':'사업기획';
+  const kind=location.pathname.includes('/rnd-research-plan/')?'R&D 연구개발계획서':location.pathname.includes('/rnd-planning/')?'정부 지원 R&D 기획':'사업계획서 실습';
   const title=area.closest('.bp-prompt')?.querySelector('summary')?.textContent||'첫 실습';
   const upgraded=labEnrich(area.defaultValue,kind,title);
   area.defaultValue=upgraded;

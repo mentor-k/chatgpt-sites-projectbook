@@ -160,13 +160,24 @@ function labDeliverable(category,title) {
  return found?found[1]:'핵심 판단 → 바로 쓸 수 있는 요청 형식의 산출물 → 가정·빠진 자료 → 확인 또는 다음 작업. 요청한 원래 형식을 우선하세요.';
 }
 function labEnrich(text,category,title) {
- if(text.includes('[결과물과 예외]'))return text;
- const check=labChecks[labAliases[category]||category] || (category==="영상" ? labChecks["영상"] : null);
  const source=String(text).trim();
- return source+'\n\n[결과물과 예외]\n'+labDeliverable(category,title)
-  +' 완성에 필수인 입력이 없으면 최대 3개만 확인하고, 나머지는 확인 필요로 표시한 견본을 제공하세요. 직접 열거나 실행하지 않은 것은 검증 완료로 쓰지 마세요.'
-  +(check&&!source.includes(check)?'\n\n[현장 검수]\n'+check:'');
+ if(source.includes('[변형 안내]'))return source;
+ const check=labChecks[labAliases[category]||category];
+ const fields=labPlaceholderList(source);
+ const role=title||category||'현재 과제';
+ let taskChecks=check&&!source.includes(check)?check:'원문에 지정한 완료 기준과 제약을 먼저 확인하세요.';
+ if(category==='정부 지원 R&D 기획')taskChecks='최신 공식 공고문과 첨부 평가표가 없으면 선정 가능·지원 자격을 판단하지 마세요. 공고번호·정정일·신청 마감과 기관승인 마감·지원비율·신청자격을 따로 적고, 평가항목 | 배점 | 해당 문장 | 증빙 페이지 | 누락 조치 표로 대조하세요.';
+ if(category==='R&D 연구개발계획서')taskChecks='선행 근거마다 문헌·쪽·확인일을 표시하세요. 목표치마다 현재치·단위·측정 도구·표본/반복·시험환경·합격기준을 적으세요. 미실행 검증·연구윤리·개인정보와 권한을 별도로 확인하세요.';
+ if(category==='사업계획서 실습')taskChecks='시장 규모·고객 증거·매출 가정과 실제 실적을 표에서 분리하세요. 숫자마다 분모·기간·산식·근거를 붙이고, 공고가 주어진 경우 심사 기준·배점·증빙 위치와 대조하세요.';
+ const seo=/SEO|AEO|GEO|검색\s*노출/i.test(role)||category==='검색·조사'&&/검색\s*의도/.test(source);
+ const visual=/이미지|모션|영상|썸네일|효과/.test(category);
+ return source+'\n\n[목표]\n「'+role+'」 결과물을 실제 사용 목적에 맞춰 작성하세요. 위 작업 지시를 우선합니다.'
+  +'\n\n[입력자료]\n'+(fields.length?fields.join(' · '):'[대상·자료·기준일·제약]')+'을 제공 값으로 채우세요. 근거가 비어 있으면 [자료 필요]로 남기세요.'
+  +'\n\n[제약]\n제공 사실·추정·예시를 분리하고 개인정보와 허가받지 않은 저작물은 사용하지 마세요. 승인 없는 외부 발송·결제·공개는 하지 마세요.'
+  +'\n\n[출력형식]\n'+labDeliverable(category,role)+(seo?' 검색 최적화가 목적인 경우 제목·메타 설명·확인한 내부링크 후보와 출처 기준일을 제시하고 노출은 보장하지 마세요.':'')
+  +'\n\n[검수표]\n'+taskChecks+' 사실·수치·출처 / 권리·개인정보 / 과장·표현 / 요청 형식마다 통과·확인 필요·해당 없음을 표시하고 근거 또는 수정안을 붙이세요. 미실행 검증은 통과로 표기하지 마세요.'
+  +'\n\n[변형 안내]\n'+(visual?'대상 매체의 비율·안전영역이나 조명 중 하나만 바꾸고 피사체·문구·권리와 허용 범위를 유지하세요.':'같은 목표의 다른 타깃·채널·톤 중 한 요소만 바꾼 적용 예 1개를 제안하고 사실·수치·승인 범위는 유지하세요.');
 }
 function labPlaceholderList(value) {
- return [...new Set(String(value).match(/\[[^\]\n]+\]/g)||[])].filter(x=>!/^\[(완료 기준|현장 검수|검수|결과물과 예외|최종 목표|실행 경계|출력|출고 확인|사례 입력문|첫 실습 지시|가상(?: 사례)?)\]$/.test(x)).slice(0,6);
+ return [...new Set(String(value).match(/\[[^\]\n]+\]/g)||[])].filter(x=>!/^\[(완료 기준|현장 검수|검수|결과물과 예외|목표|입력자료|제약|출력형식|검수표|변형 안내|자료 필요|최종 목표|실행 경계|출력|출고 확인|사례 입력문|첫 실습 지시|가상(?: 사례)?)\]$/.test(x)).slice(0,6);
 }
