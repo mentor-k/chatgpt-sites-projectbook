@@ -62,7 +62,7 @@
   function update() {
     $('motionSelected').textContent=selected.title;
     $('motionDetail').textContent=selected.motion;
-    $('motionOutput').value=buildPrompt(selected)+'\n\n[출고 확인]\n장면별 사용권, 실사와 생성 장면 표시, 자막과 내레이션의 일치, CTA 최소 읽기 시간, 실제 파일의 길이·세로/가로 규격을 확인하세요. 영상과 코드·콘티를 구분하고 렌더하지 않은 것은 완성 영상이라고 말하지 마세요.';
+    $('motionOutput').value=labEnrich(buildPrompt(selected),'모션·영상',selected.title)+'\n\n[출고 확인]\n장면별 사용권, 실사와 생성 장면 표시, 자막과 내레이션의 일치, CTA 최소 읽기 시간, 실제 파일의 길이·세로/가로 규격을 확인하세요. 영상과 코드·콘티를 구분하고 렌더하지 않은 것은 완성 영상이라고 말하지 마세요.';
   }
   function render() {
     const q=$('motionSearch').value.trim().toLocaleLowerCase();

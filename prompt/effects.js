@@ -13,7 +13,7 @@
   function update() {
     $('effectsSelected').textContent = selected.title;
     $('effectsDetail').textContent = selected.instruction;
-    $('effectsOutput').value = build(selected);
+    $('effectsOutput').value = labEnrich(build(selected),'웹사이트 효과',selected.title);
     $('effectsCopyStatus').textContent = '';
   }
   function render() {
