@@ -19,7 +19,7 @@
   window.addEventListener('resize',updateRail);
   if(typeof ResizeObserver!=='undefined'){const ro=new ResizeObserver(updateRail);ro.observe(nav);}
   updateRail();
-  const entries = [...nav.querySelectorAll('.lab-route')].map(link => {
+  const entries = [...document.querySelectorAll('.topbar .lab-route')].map(link => {
     const href = link.getAttribute('href');
     const label = link.textContent.trim();
     const group = link.dataset.labGroup||'프롬프트랩';
@@ -73,5 +73,16 @@
   }
   input.addEventListener('input', render);
   reset.addEventListener('click', () => {input.value = '';render();input.focus();});
+  window.addEventListener('message',event=>{
+    if(event.origin!==location.origin||event.data?.type!=='aiwith-lab-guide-size')return;
+    const h=event.data.height;
+    if(!Number.isFinite(h)||h<260||h>22000)return;
+    for(const frame of document.querySelectorAll('iframe.lab-guide-frame')){
+      if(frame.contentWindow!==event.source)continue;
+      const pixels=Math.ceil(h);
+      if(frame.getAttribute('height')!==String(pixels))frame.setAttribute('height',String(pixels));
+      break;
+    }
+  });
   render();
 })();
