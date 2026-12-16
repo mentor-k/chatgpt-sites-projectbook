@@ -1,33 +1,132 @@
-/* Home hero only: keep the existing service links, compress the illustration, and highlight Prompt Lab. */
-.hub-hero-with-prompt{min-height:660px;gap:clamp(24px,5vw,68px);padding-bottom:72px}
-.hub-hero-side{display:grid;gap:13px;min-width:0}
-.hub-hero-side .hub-hero-map{display:grid;grid-template-columns:minmax(0,1fr) minmax(76px,.7fr) minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr));grid-template-areas:"one core two" "three core four";gap:10px;align-items:stretch;min-height:250px;padding:18px;border-radius:23px;isolation:isolate}
-.hub-hero-side .hub-hero-map::before{z-index:-1}
-.hub-hero-side .map-core{grid-area:core;align-self:center;justify-self:center;position:static;transform:none;width:100%;height:auto;aspect-ratio:1;max-width:118px;margin:0;padding:9px;box-shadow:0 0 0 6px #fff2;display:grid;place-items:center}
-.hub-hero-side .map-core .hero-brand-logo{width:100%;height:auto;max-width:95px}
-.hub-hero-side .map-item{position:relative;inset:auto;width:auto;min-width:0;padding:10px 12px;border-radius:12px;display:flex;flex-direction:column;justify-content:center;overflow-wrap:anywhere}
-.hub-hero-side .map-item strong{margin:2px 0;line-height:1.24}
-.hub-hero-side .item-one{grid-area:one}.hub-hero-side .item-two{grid-area:two}
-.hub-hero-side .item-three{grid-area:three}.hub-hero-side .item-four{grid-area:four}
-.prompt-hero-banner{position:relative;isolation:isolate;display:block;min-width:0;overflow:hidden;border:1px solid #b9d6f3;border-radius:22px;background:#e7f3ff;color:#102958;box-shadow:0 16px 36px #123d731c;text-decoration:none}
-.prompt-hero-banner::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 94% 16%,#2d9fc350 0,transparent 37%),linear-gradient(136deg,#eff7ff,#d9efff)}
-.prompt-hero-inner{padding:18px 20px}
-.prompt-hero-tag{margin:0 0 7px;color:#124584;font-size:.82rem;font-weight:850;letter-spacing:.045em}
-.prompt-hero-tag span{margin-right:5px}
-.prompt-hero-banner h2{margin:0;color:#092754;font-size:clamp(1.46rem,2.25vw,2.2rem);line-height:1.12;letter-spacing:-.055em;word-break:keep-all}
-.prompt-hero-banner p:not(.prompt-hero-tag){max-width:48ch;margin:7px 0 10px;color:#2d4f74;font-size:.91rem;line-height:1.55;word-break:keep-all}
-.prompt-hero-cta{display:inline-flex;align-items:center;gap:10px;min-height:39px;padding:5px 12px;border-radius:8px;background:#123f88;color:#fff;font-weight:850;font-size:.88rem}
-.prompt-hero-banner:hover .prompt-hero-cta,.prompt-hero-banner:focus-visible .prompt-hero-cta{background:#0b2c64;text-decoration:underline;text-underline-offset:3px}
-.prompt-hero-banner:focus-visible{outline:3px solid #194ca4;outline-offset:4px}
-@media(max-width:1100px){.hub-hero-with-prompt{gap:28px;min-height:auto}}
-@media(max-width:560px){
- .hub-hero-with-prompt{gap:20px;padding-bottom:55px}
- .hub-hero-side{gap:9px}
- .hub-hero-side .hub-hero-map{grid-template-columns:minmax(0,1fr) minmax(60px,.67fr) minmax(0,1fr);min-height:168px;padding:10px;gap:6px;border-radius:17px}
- .hub-hero-side .map-core{padding:6px;box-shadow:0 0 0 3px #fff2}
- .hub-hero-side .map-item{padding:5px 6px;border-radius:8px}
- .hub-hero-side .map-item strong{font-size:.76rem}
- .hub-hero-side .map-item span{font-size:.59rem;line-height:1.2}
- .hub-hero-side .map-item b{font-size:.57rem}
- .prompt-hero-inner{padding:15px 14px}
+/* Home only: the service map and Prompt Lab card share the left column's top and bottom guides. */
+.hub-hero.hub-hero-with-prompt {
+  min-height: 0;
+  padding-top: clamp(116px, 9.7vw, 142px);
+  padding-bottom: clamp(48px, 5vw, 72px);
+  background: radial-gradient(ellipse at 79% 15%, #eaf3ff 0%, transparent 43%), linear-gradient(180deg, #fff 0%, #f6f9fd 100%);
+  gap: clamp(28px, 4vw, 60px);
+  align-items: stretch;
+}
+.hub-hero-with-prompt .hub-hero-copy { min-width: 0; display: flex; flex-direction: column; }
+.hub-hero-with-prompt .hub-hero-copy h1 {
+  font-size: clamp(2.6rem, 4.75vw, 4.9rem);
+  line-height: 1.08;
+  letter-spacing: -.07em;
+  word-break: keep-all;
+}
+.hub-hero-with-prompt .hub-hero-copy h1 span { color: #245bc4; }
+.hub-hero-with-prompt .hero-summary { margin-top: 22px; line-height: 1.76; word-break: keep-all; }
+.hub-hero-with-prompt .hero-actions { margin-top: 24px; }
+.hub-hero-with-prompt .hero-keywords { margin-top: auto; padding-top: 22px; flex-wrap: wrap; }
+.hub-hero-side {
+  min-width: 0;
+  display: grid;
+  grid-template-rows: minmax(208px, 1fr) auto;
+  gap: 12px;
+}
+.hub-hero-side .hub-hero-map {
+  min-height: 208px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(64px, .68fr) minmax(0, 1fr);
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  grid-template-areas: "one core two" "three core four";
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid #2f507e;
+  border-radius: 20px;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 53% 49%, #224d7b, transparent 74%), linear-gradient(125deg, #102745, #153961);
+  box-shadow: 0 12px 26px #19375119;
+}
+.hub-hero-side .hub-hero-map::before { z-index: -1; background-size: 32px 32px; }
+.hub-hero-side .map-core {
+  grid-area: core;
+  align-self: center;
+  justify-self: center;
+  position: static;
+  transform: none;
+  width: 100%;
+  max-width: 106px;
+  height: auto;
+  aspect-ratio: 1;
+  margin: 0;
+  padding: 8px;
+  background: #07182b;
+  border: 1px solid #9fc4f079;
+  box-shadow: 0 0 0 5px #b8d9ff1c;
+  display: grid;
+  place-items: center;
+}
+.hub-hero-side .map-core .hero-brand-logo { width: 100%; height: auto; max-width: 90px; }
+.hub-hero-side .map-item {
+  position: relative;
+  inset: auto;
+  width: auto;
+  min-width: 0;
+  padding: 8px 11px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: #fff1;
+  backdrop-filter: none;
+  overflow-wrap: anywhere;
+}
+.hub-hero-side .map-item:hover { transform: none; background: #fff2; border-color: #a9c9f3; }
+.hub-hero-side .map-item:focus-visible { outline: 2px solid #c8edff; outline-offset: 2px; }
+.hub-hero-side .map-item b { color: #a6d3ff; }
+.hub-hero-side .map-item strong { margin: 2px 0; line-height: 1.22; word-break: keep-all; }
+.hub-hero-side .map-item span { color: #e0ecfb; line-height: 1.35; word-break: keep-all; }
+.hub-hero-side .item-one { grid-area: one; }
+.hub-hero-side .item-two { grid-area: two; }
+.hub-hero-side .item-three { grid-area: three; }
+.hub-hero-side .item-four { grid-area: four; }
+
+.prompt-hero-banner {
+  display: block;
+  min-width: 0;
+  border: 1px solid #afc9ed;
+  border-radius: 20px;
+  background: linear-gradient(130deg, #f5f9ff, #e4efff);
+  color: #102958;
+  box-shadow: 0 12px 26px #19375112;
+  text-decoration: none;
+}
+.prompt-hero-inner { padding: 16px 18px; }
+.prompt-hero-tag { margin: 0 0 5px; color: #1d508d; font-size: .79rem; font-weight: 850; letter-spacing: .045em; }
+.prompt-hero-tag span { margin-right: 5px; }
+.prompt-hero-banner h2 { margin: 0; color: #102958; font-size: clamp(1.38rem, 2vw, 1.95rem); line-height: 1.17; letter-spacing: -.045em; word-break: keep-all; }
+.prompt-hero-banner p:not(.prompt-hero-tag) { max-width: 54ch; margin: 7px 0 10px; color: #345172; font-size: .88rem; line-height: 1.55; word-break: keep-all; }
+.prompt-hero-cta { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 5px 12px; border-radius: 8px; background: #214f9c; color: #fff; font-weight: 850; font-size: .88rem; }
+.prompt-hero-banner:hover .prompt-hero-cta, .prompt-hero-banner:focus-visible .prompt-hero-cta { background: #153973; text-decoration: underline; text-underline-offset: 3px; }
+.prompt-hero-banner:focus-visible { outline: 3px solid #194ca4; outline-offset: 3px; }
+
+/* Once the main grid stacks, remove equal-height behavior and keep comfortable spacing. */
+@media (max-width: 1100px) {
+  .hub-hero.hub-hero-with-prompt { gap: 27px; }
+  .hub-hero-with-prompt .hero-keywords { margin-top: 0; }
+  .hub-hero-side { grid-template-rows: auto auto; }
+}
+@media (max-width: 560px) {
+  .hub-hero.hub-hero-with-prompt { padding-top: 104px; padding-bottom: 42px; gap: 22px; }
+  .hub-hero-with-prompt .hub-hero-copy h1 { font-size: clamp(2.18rem, 8.8vw, 3.2rem); }
+  .hub-hero-with-prompt .hero-summary { margin-top: 15px; }
+  .hub-hero-with-prompt .hero-actions { margin-top: 18px; }
+  .hub-hero-with-prompt .hero-keywords { padding-top: 16px; gap: 8px; }
+  .hub-hero-with-prompt .hero-keywords i { width: 14px; }
+  .hub-hero-side { gap: 9px; }
+  .hub-hero-side .hub-hero-map {
+    grid-template-columns: minmax(0, 1fr) minmax(48px, .58fr) minmax(0, 1fr);
+    min-height: 168px;
+    padding: 10px;
+    gap: 6px;
+    border-radius: 15px;
+  }
+  .hub-hero-side .map-core { padding: 5px; box-shadow: 0 0 0 3px #b8d9ff1c; }
+  .hub-hero-side .map-item { padding: 5px 6px; border-radius: 8px; }
+  .hub-hero-side .map-item strong { font-size: .8rem; }
+  .hub-hero-side .map-item span { font-size: .66rem; }
+  .hub-hero-side .map-item b { font-size: .62rem; }
+  .prompt-hero-banner { border-radius: 15px; }
+  .prompt-hero-inner { padding: 14px 13px; }
 }
