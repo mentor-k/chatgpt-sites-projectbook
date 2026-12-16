@@ -321,7 +321,7 @@ function activateView(name,scrollTop){
   document.title=name==="home"?"AI위드스쿨 프롬프트랩":(viewTitles[name]||"AI위드스쿨 프롬프트랩")+" · AI위드스쿨 프롬프트랩";
   if(scrollTop!==false) window.scrollTo({top:0,behavior:"smooth"});
 }
-document.querySelector(".topbar nav").addEventListener("click",e=>{const b=e.target.closest("button.nav[data-view]");if(!b)return;const view=b.dataset.view;activateView(view,true);history.replaceState(null,"","#"+(view==="home"?"homeView":view+"View"))});
+document.querySelector(".topbar nav").addEventListener("click",e=>{const tab=e.target.closest(".nav[data-view]");if(!tab||e.defaultPrevented||e.button>0||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();const view=tab.dataset.view;const hash="#"+(view==="home"?"homeView":view+"View");if(location.hash!==hash)history.pushState(null,"",hash);activateView(view,true)});
 const homeLink=document.querySelector(".brand-home-link");
 if(homeLink)homeLink.addEventListener("click",e=>{e.preventDefault();activateView("home",true);history.replaceState(null,"","#homeView")});document.querySelectorAll('.footer-links a[href^="#"]').forEach(link=>link.addEventListener("click",e=>{const targetId=link.getAttribute("href").slice(1);if(!el(targetId))return;e.preventDefault();activateView("home",false);setTimeout(()=>el(targetId).scrollIntoView({behavior:"smooth",block:"start"}),0)}));
 function buildScenarioExample(title){const t=String(title||"");if(t.includes("프로젝트 구축")||t.includes("프로젝트 지침"))return"예: AI위드스쿨 프롬프트랩 운영 프로젝트, 참고파일 5개, 한국어, 확인질문 우선";if(t.includes("사이트")||t.includes("웹"))return"예: 지역 상권 소개 사이트, 행사일정 확인→신청, 모바일 우선, 6주 일정";if(t.includes("앱"))return"예: 소상공인 매출 기록 앱, 1인 점주, MVP 4주, 카카오 로그인 제외";if(t.includes("쇼핑몰")||t.includes("자사몰")||t.includes("상품")||t.includes("결제"))return"예: 로컬 푸드 자사몰, 상품 30개, 카드·간편결제, 개인정보 최소수집";if(t.includes("상세페이지"))return"예: 무첨가 수제청 500ml, 구매이유 3개, 배송·환불 정책 포함";if(t.includes("영상")||t.includes("모션")||t.includes("숏폼"))return"예: 서울 소상공인 정책 30초, 9:16, 첫 2초 훅, 자막 15자";if(t.includes("보안"))return"예: 관리자 MFA·결제정보 비저장·로그 마스킹·침해사고 대응";if(t.includes("대시보드"))return"예: 주간 방문·복사·검색 KPI, 기간필터, CSV, 개인정보 마스킹";return t+"에 내 조직·대상·기간·결과 형식을 입력"}
@@ -347,6 +347,11 @@ injectPromptStartGuides();
 window.addEventListener('hashchange',()=>{
   const match=location.hash.match(/^#([a-zA-Z]+)View$/);
   if(match)activateView(match[1],true);
+});
+window.addEventListener('popstate',()=>{
+  const hash=location.hash.match(/^#([a-zA-Z]+)View$/);
+  if(hash&&viewTitles[hash[1]])activateView(hash[1],false);
+  else if(!location.hash)activateView('home',false);
 });
 const initialHash=(location.hash||"").replace(/^#/,"");const initialView=initialHash.endsWith("View")?initialHash.slice(0,-4):(viewTitles[initialHash]?initialHash:"home");activateView(viewTitles[initialView]?initialView:"home",false);
 const presets={

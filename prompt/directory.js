@@ -7,11 +7,22 @@
   const reset = document.getElementById('labSearchReset');
   if (!nav || !input || !results || !status || !reset) return;
   const clean = raw => String(raw).normalize('NFKC').toLocaleLowerCase('ko-KR').replace(/[^\p{L}\p{N}]+/gu, '');
-  const groups = [...nav.querySelectorAll('.lab-nav-group')];
+  const prev=document.getElementById('labRailPrev'), next=document.getElementById('labRailNext');
+  const updateRail=()=>{
+    if(prev)prev.disabled=nav.scrollLeft<=1;
+    if(next)next.disabled=nav.scrollLeft+nav.clientWidth>=nav.scrollWidth-2;
+  };
+  const step=direction=>nav.scrollBy({left:direction*Math.max(160,Math.floor(nav.clientWidth*.7)),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+  prev?.addEventListener('click',()=>step(-1));
+  next?.addEventListener('click',()=>step(1));
+  nav.addEventListener('scroll',updateRail,{passive:true});
+  window.addEventListener('resize',updateRail);
+  if(typeof ResizeObserver!=='undefined'){const ro=new ResizeObserver(updateRail);ro.observe(nav);}
+  updateRail();
   const entries = [...nav.querySelectorAll('.lab-route')].map(link => {
     const href = link.getAttribute('href');
     const label = link.textContent.trim();
-    const group = link.closest('details').querySelector('summary').textContent.trim();
+    const group = link.dataset.labGroup||'프롬프트랩';
     const aliases = (link.dataset.labKeywords || '').trim();
     return {href, label, group, aliases, normalLabel: clean(label)};
   });
@@ -21,20 +32,9 @@
     return {href:'/prompt/'+route+'/#'+(route==='muse'?'muse-':'card-')+encodeURIComponent(id),label,group:section+' · '+page+'쪽',aliases:[id,id.replace(/-0(\d)$/,'-$1'),page+'쪽',topic,section].join(' '),normalLabel:clean(label),card:true};
   });
   entries.push(...cardEntries);
-  for (const group of groups) group.addEventListener('toggle', () => {
-    if (group.open) for (const other of groups) if (other !== group) other.open = false;
+  input.addEventListener('keydown',event=>{
+    if(event.key==='Escape' && input.value){input.value='';render();}
   });
-  function dismiss() {for (const group of groups) group.open = false;}
-  document.addEventListener('click', event => {
-    if (!nav.contains(event.target) || event.target.closest('.lab-route')) dismiss();
-  });
-  document.addEventListener('keydown', event => {
-    if (event.key !== 'Escape') return;
-    const openGroup = groups.find(group => group.open);
-    if (openGroup) { dismiss(); openGroup.querySelector('summary').focus(); }
-    else if (event.target === input && input.value) { input.value = ''; render(); }
-  });
-
   function relatedText(entry) {
     if (!entry.href.startsWith('#')) return '';
     const section = document.getElementById(entry.href.slice(1));
