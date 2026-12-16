@@ -29,3 +29,18 @@ test('root lookup index points to all new cards and 76 Muse destinations',()=>{
   assert.deepEqual(idx.filter(c=>c[0]===p).map(c=>[c[1],c[2],c[3]]),cards.map(c=>[c.id,c.t,c.p]));
  }
 });
+test('three pinned tabs open same-page panels; ordinary links stay in one rail',()=>{
+ const home=read('prompt/index.html');
+ const pinned=home.match(/class="lab-pinned"[^>]*>([\s\S]*?)<\/nav>/)?.[1]||'';
+ for(const [view,path] of [['marketLab','market-guide'],['diagnosisLab','diagnose'],['museLab','muse']]){
+  assert.ok(pinned.includes('href="#'+view+'View"'));assert.ok(pinned.includes('aria-controls="'+view+'View"'));
+  assert.ok(home.includes('data-lab-guide-src="/prompt/'+path+'/?embed=1'));
+  assert.match(read('prompt/'+path+'/index.html'),/guide-catalog\/embed\.js/);
+ }
+ const scrolling=home.match(/id="labRail"[^>]*>([\s\S]*?)<\/nav>/)?.[1]||'';
+ assert.ok(scrolling.includes('#workView'));
+ assert.doesNotMatch(scrolling,/lab-nav-group|market-guide|diagnose\//);
+ assert.match(read('prompt/directory.css'),/flex-wrap:nowrap/);
+ assert.match(read('prompt/directory.js'),/event\.origin!==location\.origin/);
+ assert.match(read('prompt/directory.js'),/frame\.contentWindow!==event\.source/);
+});

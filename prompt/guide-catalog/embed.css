@@ -1,0 +1,10 @@
+/* Only iframe mode changes presentation; standalone URLs are unchanged. */
+.lab-is-embedded body > .skip,
+.lab-is-embedded body > header,
+.lab-is-embedded body > footer,
+.lab-is-embedded .crumb,
+.lab-is-embedded .hero,
+.lab-is-embedded .guide-intro{display:none}
+.lab-is-embedded main.wrap{width:100%;max-width:none}
+.lab-is-embedded main.wrap > .platform{margin:4px 0 18px}
+.lab-is-embedded .appendix{padding-bottom:14px}
