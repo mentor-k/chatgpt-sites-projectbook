@@ -85,7 +85,7 @@ for (const [route, title, description, type, image] of pages) {
   write(file, html);
 }
 
-const sitemapRoutes = [...pages.map(([route]) => route), '/prompt/muse/'];
+const sitemapRoutes = [...pages.map(([route]) => route), '/prompt/muse/', '/prompt/market-guide/', '/prompt/diagnose/'];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapRoutes.map(route => `  <url><loc>${origin}${route}</loc><lastmod>${updated}</lastmod></url>`).join('\n')}\n</urlset>\n`;
 write('sitemap.xml', sitemap);
 

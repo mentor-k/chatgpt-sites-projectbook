@@ -1,0 +1,11 @@
+.hero-market{background:linear-gradient(125deg,#232951,#116457)}
+.hero-diagnose{background:linear-gradient(125deg,#122754,#344680)}
+.guide-intro{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:16px 0 28px}
+.guide-intro a{padding:4px 9px;font-weight:700}
+.review{margin:14px 0 8px;padding:11px 14px;background:#f0f7f4;border:1px solid #ccded6;border-radius:10px;color:#154439}
+.edit-list{margin:0;padding:0 15px 14px 36px}
+.edit-list li{padding:6px 0}
+.edit-list .outline{min-height:36px;padding:7px 10px;margin:0 6px;font-size:.85rem}
+.starter a{min-height:34px;display:inline-flex;align-items:center}
+.hints{overflow-wrap:anywhere}
+@media(max-width:480px){.hero .lead{font-size:1rem}.edit-list li span{display:block}.edit-list .outline{margin:3px 0}}

@@ -20,6 +20,8 @@
 - 콘텐츠스쿨: https://aiwith.kr/content-school/
 - 기획서·사업계획서 스쿨: https://aiwith.kr/proposal-school/
 - AI 프롬프트랩: https://aiwith.kr/prompt/
+- 전통시장·골목상권 AI 실습 98선: https://aiwith.kr/prompt/market-guide/
+- 소상공인 진단·컨설팅 AI 실습 98선: https://aiwith.kr/prompt/diagnose/
 - 뮤즈 실전 프롬프트 76선: https://aiwith.kr/prompt/muse/ (도서 동반 실습, 상황별 검색·복사)
 - 책쓰기 스쿨: https://aiwith.kr/book-school/
 - 강의·워크숍: https://aiwith.kr/workshops/

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 const data=fs.readFileSync(new URL('../prompt/effects-data.js',import.meta.url),'utf8');
+const quality=fs.readFileSync(new URL('../prompt/quality.js',import.meta.url),'utf8');
 const code=fs.readFileSync(new URL('../prompt/effects.js',import.meta.url),'utf8');
 const html=fs.readFileSync(new URL('../prompt/index.html',import.meta.url),'utf8');
 function setup(failCopy=false){
@@ -10,11 +11,11 @@ function setup(failCopy=false){
   for(const id of html.matchAll(/id="([^"]+)"/g))elements[id[1]]={value:'',textContent:'',innerHTML:'',hidden:false,children:[],events:{},addEventListener(event,fn){this.events[event]=fn},scrollIntoView(){},focus(){this.focused=true},select(){this.selected=true},reset(){for(const key of ['effectsSite','effectsTarget','effectsStack','effectsBrand','effectsPreserve'])elements[key].value='';elements.effectsIntensity.value='subtle'}};
   elements.effectsIntensity.value='subtle';
   const ctx=vm.createContext({document:{getElementById:id=>elements[id]},navigator:{clipboard:{async writeText(s){if(failCopy)throw Error('blocked');clipboard.push(s)}}},matchMedia:()=>({matches:true})});
-  vm.runInContext(data+'\nglobalThis.catalog=websiteEffects;',ctx);vm.runInContext(code,ctx);
+  vm.runInContext(data+'\nglobalThis.catalog=websiteEffects;',ctx);vm.runInContext(quality,ctx);vm.runInContext(code,ctx);
   return {elements,clipboard,catalog:ctx.catalog};
 }
 test('36 unique, substantive effect templates in 7 categories',()=>{const {catalog}=setup();assert.equal(catalog.length,36);assert.equal(new Set(catalog.map(x=>x.id)).size,36);assert.equal(new Set(catalog.map(x=>x.title)).size,36);assert.equal(new Set(catalog.map(x=>x.category)).size,7);for(const x of catalog)assert.ok(x.instruction.length>=65)});
-test('hash navigation and all original prompt sections remain',()=>{for(const id of ['home','commands','metaKeys','work','planning','recipes','motion','imageGuide','astra','website','app','shop','builder','guide','effects']){assert.ok(html.includes(`id="${id}View"`));assert.ok(html.includes(`data-view="${id}"`));}const app=fs.readFileSync(new URL('../prompt/app.js',import.meta.url),'utf8');assert.ok(app.includes('effects:"웹사이트 효과"'));const ids=[...html.matchAll(/id="([^"]+)"/g)].map(x=>x[1]);assert.equal(new Set(ids).size,ids.length)});
+test('hash navigation and all original prompt sections remain',()=>{for(const id of ['home','commands','metaKeys','work','planning','recipes','motion','imageGuide','astra','website','app','shop','builder','guide','effects']){assert.ok(html.includes(`id="${id}View"`));assert.ok(html.includes(`data-view="${id}"`)||html.includes(`href="#${id}View"`));}const app=fs.readFileSync(new URL('../prompt/app.js',import.meta.url),'utf8');assert.ok(app.includes('effects:"웹사이트 효과"'));const ids=[...html.matchAll(/id="([^"]+)"/g)].map(x=>x[1]);assert.equal(new Set(ids).size,ids.length)});
 test('initial output includes editable placeholders and safeguards',()=>{const {elements:e}=setup();assert.equal((e.effectsGrid.innerHTML.match(/data-effect-id=/g)||[]).length,36);for(const term of ['[사이트·페이지]','prefers-reduced-motion','360px','200%','JavaScript 실패','requestAnimationFrame','미확인'])assert.ok(e.effectsOutput.value.includes(term));});
 test('search supports English spacing and empty results',()=>{const {elements:e}=setup();e.effectsSearch.value='count up';e.effectsSearch.events.input();assert.equal((e.effectsGrid.innerHTML.match(/data-effect-id=/g)||[]).length,1);assert.ok(e.effectsGrid.innerHTML.includes('카운트업'));e.effectsSearch.value='unmatchable';e.effectsSearch.events.input();assert.equal(e.effectsEmpty.hidden,false);e.effectsSearch.value='';e.effectsSearch.events.input();assert.equal(e.effectsEmpty.hidden,true)});
 test('category filter, selection and every generated output work',()=>{const {elements:e,catalog}=setup();e.effectsFilters.events.click({target:{closest:()=>({dataset:{effectCategory:'스크롤'}})}});assert.equal((e.effectsGrid.innerHTML.match(/data-effect-id=/g)||[]).length,6);for(const item of catalog){e.effectsGrid.events.click({target:{closest:()=>({dataset:{effectId:item.id}})}});assert.equal(e.effectsSelected.textContent,item.title);assert.ok(e.effectsOutput.value.includes(item.instruction));assert.ok(e.effectsOutput.value.length>1000)}});

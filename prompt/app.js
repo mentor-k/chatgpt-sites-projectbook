@@ -308,7 +308,7 @@ el('commandSearch').oninput=renderCommands;el('workSearch').oninput=()=>renderLi
 el('commandGrid').onclick=e=>{const copy=e.target.closest('[data-prompt-copy]');if(copy){const x=commands.find(item=>item.command===copy.dataset.promptCopy);if(x)copyText(imagePrompt(x));return}const b=e.target.closest('.key-select');if(!b)return;selected.has(b.dataset.command)?selected.delete(b.dataset.command):selected.add(b.dataset.command);renderCommands()};el('metaGrid').onclick=e=>{const toggle=e.target.closest('[data-meta-toggle]');const b=toggle?.closest('.meta-key-card');if(!b)return;const command=b.querySelector('code')?.textContent||'';if(metaSelected.has(command))metaSelected.delete(command);else metaSelected.add(command);const pos=[...el('metaGrid').querySelectorAll('[data-meta-toggle]')].indexOf(toggle);renderMetaKeys();el('metaGrid').querySelectorAll('[data-meta-toggle]')[pos]?.focus()};
 el('clearCombo').onclick=()=>{selected.clear();renderCommands()};el('copyCombo').onclick=()=>selected.size&&copyText(labEnrich(labImageChecked('[피사체/행동], [장소/조명], [화면비]에서 [유지 대상]과 [변경 대상]을 분리하세요. 충돌 시 요청한 화면비·브랜드·원본 보존을 먼저 지키고, 스타일·빛·구도는 각각 대표 효과 하나(선택 순서 우선)만 적용하세요. 제외한 연출과 이유를 적고 원본 대비 바뀐 부분을 확인하세요.\n'+[...selected].map(key=>commands.find(x=>x.command===key)).filter(Boolean).map(x=>'• '+x.ko).join('\n')),'이미지','이미지 치트키 조합'));el('clearMetaCombo').onclick=()=>{metaSelected.clear();renderMetaKeys()};el('copyMetaCombo').onclick=()=>metaSelected.size&&copyText('다음 확장 지침을 순서대로 적용하세요. 상충하는 지시가 있으면 표시하고 권한보다 앞서 실행하지 마세요.\n\n'+[...metaSelected].map(key=>metaKeys.find(x=>x.command===key)).filter(Boolean).map(x=>x.command+'\n'+x.instruction).join('\n\n'));
 document.body.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(b)copyText(b.dataset.copy)});
-const viewTitles={home:"AI위드스쿨 프롬프트랩",commands:"이미지 치트키",metaKeys:"AI 작업 치트키",work:"업무 프롬프트",planning:"기획 프롬프트",recipes:"이미지 활용",motion:"모션그래픽 프롬프트",imageGuide:"ChatGPT Images 2.6",astra:"Astra 활용",revenue:"수익자동화",website:"웹사이트",effects:"웹사이트 효과",app:"앱 구축",shop:"쇼핑몰·자사몰",builder:"프롬프트 설계",guide:"초보자 가이드"};
+const viewTitles={home:"AI위드스쿨 프롬프트랩",commands:"이미지 치트키",metaKeys:"AI 작업 치트키",work:"업무 프롬프트",planning:"기획 프롬프트",recipes:"이미지 활용",motion:"모션그래픽 프롬프트",imageGuide:"이미지 생성·수정 가이드",astra:"복합 작업·리서치 예시",revenue:"수익자동화",website:"웹사이트",effects:"웹사이트 효과",app:"앱 구축",shop:"쇼핑몰·자사몰",builder:"프롬프트 설계",guide:"초보자 가이드"};
 function activateView(name,scrollTop){
   const target=el(name==="home"?"homeView":name+"View");
   if(!target)return;
@@ -384,7 +384,7 @@ function attachBuildSearch(kind,gridId,emptyId){const input=el(kind+"Search"),gr
   const DEFAULT_NOTICES = [
     {id:"welcome-2026", title:"프롬프트랩 운영 안내", category:"운영", body:"검색·조합한 프롬프트는 결과를 그대로 믿기보다 사실·출처·저작권·개인정보를 최종 확인한 뒤 사용해 주세요.", date:"2026-09-01", pinned:true, published:true},
     {id:"workflow-update", title:"웹·앱·쇼핑몰 구축 메뉴 업데이트", category:"업데이트", body:"기획→구조설계→개발→검수→저장소→배포 단계별 실전 프롬프트를 추가했습니다.", date:"2026-08-28", pinned:false, published:true},
-    {id:"image-astra", title:"ChatGPT Images 2.6·Astra 활용 가이드 추가", category:"자료", body:"이미지 치트키, 모션그래픽, 숏폼·광고·상품영상 제작 프롬프트를 한글로 정리했습니다.", date:"2026-08-20", pinned:false, published:true}
+    {id:"image-astra", title:"이미지·영상 제작 프롬프트 안내", category:"자료", body:"이미지 치트키, 모션그래픽, 숏폼·광고·상품영상 제작 프롬프트를 한글로 정리했습니다.", date:"2026-08-20", pinned:false, published:true}
   ];
   const esc = value => String(value == null ? "" : value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const read = () => {
