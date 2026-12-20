@@ -1624,6 +1624,32 @@
       ],
       "programUrl": "/workshops/",
       "searchQuestion": "강사는 AI 평가표의 총점이 같은 과제에서 어떤 근거로 보완할 기준을 정해야 하는가?"
+    },
+    {
+      "id": 63,
+      "slug": "ai-coupon-exception-rules",
+      "category": "소상공인·마케팅",
+      "title": "소상공인 AI 쿠폰 문구, 현장과 다르면 예외 조건부터 맞춰라",
+      "audience": "쿠폰 홍보와 매장 응대를 함께 운영하는 소상공인과 현장 담당자",
+      "focus": "평일·포장 조건이 붙은 가상 카페 쿠폰의 포스터·문자·계산대 판정을 한 장의 예외표로 대조하는 실습",
+      "program": "AI마케팅스쿨",
+      "primaryKeyword": "AI 쿠폰 문구",
+      "targetKeywords": [
+        "소상공인",
+        "현장 담당자"
+      ],
+      "problemKeywords": [
+        "현장과 다르면",
+        "예외 조건"
+      ],
+      "coverPose": "한 손으로 계산대의 투명 아크릴 안내판 윗부분을 잡고 다른 손으로 가로로 긴 쿠폰 조건 띠지를 옆에서 밀어 넣기",
+      "deliverables": [
+        "쿠폰 조건 원본표",
+        "채널별 문구 대조표",
+        "계산대 경계 사례 검수표"
+      ],
+      "programUrl": "/marketing-school/",
+      "searchQuestion": "소상공인이 만든 AI 쿠폰 문구가 현장과 다르면 어떤 예외 조건을 먼저 확인해야 할까?"
     }
   ]
 }
