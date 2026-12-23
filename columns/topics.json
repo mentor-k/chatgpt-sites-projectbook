@@ -1650,6 +1650,32 @@
       ],
       "programUrl": "/marketing-school/",
       "searchQuestion": "소상공인이 만든 AI 쿠폰 문구가 현장과 다르면 어떤 예외 조건을 먼저 확인해야 할까?"
+    },
+    {
+      "id": 64,
+      "slug": "ai-inventory-arrival-status",
+      "category": "조직·AX 교육",
+      "title": "실무자 AI 재고표 정리, 입고 예정량이 섞이면 현재 수량과 예정 수량을 나눠라",
+      "audience": "매장과 창고의 재고 자료를 다루는 실무자와 교육담당자",
+      "focus": "가상 재고표에서 실물 보유·확정 배정·입고 예정·확인 보류를 분리하여 주문 응대 판단을 대조하는 실습",
+      "program": "맞춤형 AI 특강·워크숍",
+      "primaryKeyword": "AI 재고표 정리",
+      "targetKeywords": [
+        "실무자",
+        "교육담당자"
+      ],
+      "problemKeywords": [
+        "입고 예정량",
+        "현재 수량"
+      ],
+      "coverPose": "한 손으로 확대경을 들어 재고 실사 카드를 확인하고 다른 손으로 선반 위치 토큰을 옮기기",
+      "deliverables": [
+        "재고 상태 정의표",
+        "입고 예정 및 배정 대조표",
+        "주문 응대 검수 기록"
+      ],
+      "programUrl": "/workshops/",
+      "searchQuestion": "실무자의 AI 재고표 정리에서 입고 예정량이 현재 수량에 섞이면 어떻게 검수해야 하는가?"
     }
   ]
 }
