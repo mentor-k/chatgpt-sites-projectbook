@@ -1676,6 +1676,32 @@
       ],
       "programUrl": "/workshops/",
       "searchQuestion": "실무자의 AI 재고표 정리에서 입고 예정량이 현재 수량에 섞이면 어떻게 검수해야 하는가?"
+    },
+    {
+      "id": 65,
+      "slug": "ai-example-rule-transfer",
+      "category": "강사·교육 설계",
+      "title": "강사 AI 예제 설계, 정답만 외우면 바꿔도 되는 단서를 걷어내라",
+      "audience": "업무 판단을 가르치는 강사와 교육담당자",
+      "focus": "업무 예제에서 정답을 바꾸는 판단 조건과 우연한 단서를 구분하고 대조 사례와 새 사례를 구성한다.",
+      "program": "맞춤형 AI 특강·워크숍",
+      "primaryKeyword": "AI 예제 설계",
+      "targetKeywords": [
+        "강사",
+        "교육담당자"
+      ],
+      "problemKeywords": [
+        "정답만 외우면",
+        "판단 조건"
+      ],
+      "coverPose": "한 손으로 자석판의 동그란 색상 표지를 떼어 옆으로 옮기고 다른 손으로 흰색 조건 카드를 고정하기",
+      "deliverables": [
+        "예제의 판단 조건표",
+        "조건을 달리한 대조 사례",
+        "새 사례 확인 질문"
+      ],
+      "programUrl": "/workshops/",
+      "searchQuestion": "AI 예제의 정답만 외우는 수업은 어떻게 바꿀 수 있을까?"
     }
   ]
 }
