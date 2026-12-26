@@ -1702,6 +1702,32 @@
       ],
       "programUrl": "/workshops/",
       "searchQuestion": "AI 예제의 정답만 외우는 수업은 어떻게 바꿀 수 있을까?"
+    },
+    {
+      "id": 66,
+      "slug": "ai-quote-comparison-scope",
+      "category": "조직·AX 교육",
+      "title": "실무자 AI 견적 비교, 포함 비용이 다르면 같은 구매 조건으로 다시 계산하라",
+      "audience": "물품 구매 요청서와 공급업체 견적을 비교하는 실무자 및 교육담당자",
+      "focus": "가상 공급 견적의 포함 비용·수량·납기·설치 조건을 구분하고, 같은 구매 범위에서 총액을 비교하는 업무 실습",
+      "program": "맞춤형 AI 특강·워크숍",
+      "primaryKeyword": "AI 견적 비교",
+      "targetKeywords": [
+        "실무자",
+        "교육담당자"
+      ],
+      "problemKeywords": [
+        "포함 비용",
+        "구매 조건"
+      ],
+      "coverPose": "한 손으로 얇은 파란색 투명 스태킹 트레이에 흰색 소형 견적 카드를 층층이 올리고 다른 손으로 받침대를 지지하기",
+      "deliverables": [
+        "견적 항목·구매범위 대조표",
+        "동일 조건 총비용 비교본",
+        "미확정 비용의 확인 질문"
+      ],
+      "programUrl": "/workshops/",
+      "searchQuestion": "실무자의 AI 견적 비교에서 포함 비용이 다르면 어떤 기준으로 실제 구매 조건을 맞출 수 있는가?"
     }
   ]
 }
