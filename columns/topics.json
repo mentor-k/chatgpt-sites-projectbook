@@ -1754,6 +1754,32 @@
       ],
       "programUrl": "/workshops/",
       "searchQuestion": "AI 조사에서 여러 링크가 같은 원문을 인용하면 근거를 어떻게 구분해야 하는가?"
+    },
+    {
+      "id": 68,
+      "slug": "ai-table-sort-row-integrity",
+      "category": "조직·AX",
+      "title": "실무자 AI 표 정렬, 옆 메모가 다른 항목에 붙기 전에 소속부터 정하라",
+      "audience": "업무표를 정리하고 자료를 배부하는 실무자 및 교육담당자",
+      "focus": "표 옆 메모의 개별 기록 소속과 공통 적용 범위를 구분한 뒤 정렬한다.",
+      "program": "맞춤형 AI 특강·워크숍",
+      "primaryKeyword": "AI 표 정렬",
+      "targetKeywords": [
+        "실무자",
+        "교육담당자"
+      ],
+      "problemKeywords": [
+        "옆 메모",
+        "소속"
+      ],
+      "coverPose": "양손으로 세 칸이 연결된 긴 종이 행 띠의 양 끝을 받쳐 계단형 파란 문서 거치대에 통째로 옮기기",
+      "deliverables": [
+        "메모 소속 확인표",
+        "정렬 범위 명세",
+        "옆 메모 검수 기록"
+      ],
+      "programUrl": "/workshops/",
+      "searchQuestion": "AI로 표를 정렬할 때 옆 메모가 어느 항목에 속하는지 어떻게 확인하는가?"
     }
   ]
 }
