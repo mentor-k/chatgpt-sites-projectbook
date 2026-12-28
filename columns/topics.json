@@ -1780,6 +1780,32 @@
       ],
       "programUrl": "/workshops/",
       "searchQuestion": "AI로 표를 정렬할 때 옆 메모가 어느 항목에 속하는지 어떻게 확인하는가?"
+    },
+    {
+      "id": 69,
+      "slug": "ai-guidance-effective-date-event",
+      "category": "조직·AX",
+      "title": "실무자 AI 업무 안내, 접수일과 처리일이 다르면 새 기준을 적용할 사건부터 짚어라",
+      "audience": "변경된 업무 절차를 안내하는 실무자 및 교육담당자",
+      "focus": "새 업무 기준을 적용할 사건과 요청별 접수·처리 날짜를 구분한다.",
+      "program": "맞춤형 AI 특강·워크숍",
+      "primaryKeyword": "AI 업무 안내",
+      "targetKeywords": [
+        "실무자",
+        "교육담당자"
+      ],
+      "problemKeywords": [
+        "접수일과 처리일",
+        "적용 대상"
+      ],
+      "coverPose": "한 손으로 접수 기록 카드에 날짜 탭을 끼우고 다른 손으로 원통형 탁상 달력의 회전축을 돌리기",
+      "deliverables": [
+        "적용 사건 명세",
+        "기준일 전후 요청 대조표",
+        "확인 대기 기록"
+      ],
+      "programUrl": "/workshops/",
+      "searchQuestion": "접수일과 처리일이 다른 요청에 새 업무 기준을 어떻게 적용하는가?"
     }
   ]
 }
