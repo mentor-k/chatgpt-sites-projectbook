@@ -28,7 +28,7 @@
   });
 
   const cardEntries=(window.PROMPT_GUIDE_SEARCH_INDEX||[]).map(([route,id,label,page,topic])=>{
-    const section=route==='diagnose'?'진단·컨설팅':route==='market-guide'?'전통시장·골목상권':'뮤즈';
+    const section=route==='diagnose'?'진단·컨설팅':route==='market-guide'?'전통시장·골목상권':route==='market-activation-2027'?'2027 상권 활성화사업':'뮤즈';
     return {href:'/prompt/'+route+'/#'+(route==='muse'?'muse-':'card-')+encodeURIComponent(id),label,group:section+' · '+page+'쪽',aliases:[id,id.replace(/-0(\d)$/,'-$1'),page+'쪽',topic,section].join(' '),normalLabel:clean(label),card:true};
   });
   entries.push(...cardEntries);
