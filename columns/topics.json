@@ -1806,6 +1806,32 @@
       ],
       "programUrl": "/workshops/",
       "searchQuestion": "접수일과 처리일이 다른 요청에 새 업무 기준을 어떻게 적용하는가?"
+    },
+    {
+      "id": 70,
+      "slug": "ai-request-split-completion",
+      "category": "조직·AX",
+      "title": "실무자 AI 요청 분해, 메일 한 통의 완료 표시가 남은 일을 가리지 않게 하라",
+      "audience": "한 메일에 섞인 수정·취소·질문을 접수하는 실무자 및 교육담당자",
+      "focus": "가상의 명찰 제작 메일을 원문 구간별 요청에 연결하고 각 요청의 완료 조건과 미처리 항목을 별도로 대조한다.",
+      "program": "맞춤형 AI 특강·워크숍",
+      "primaryKeyword": "AI 요청 분해",
+      "targetKeywords": [
+        "실무자",
+        "교육담당자"
+      ],
+      "problemKeywords": [
+        "메일 한 통",
+        "남은 일"
+      ],
+      "coverPose": "한 손으로 펼친 세 갈래 아코디언 서류 포켓의 한 칸만 잠금 단추로 닫고 다른 손으로 나머지 두 칸의 요청 띠지를 펼쳐 두기",
+      "deliverables": [
+        "원문 구간·요청 연결표",
+        "요청별 완료 조건표",
+        "부분 완료 회신안"
+      ],
+      "programUrl": "/workshops/",
+      "searchQuestion": "메일 한 통에 여러 업무가 섞일 때 AI 요청 분해로 남은 일을 어떻게 확인하는가?"
     }
   ]
 }
