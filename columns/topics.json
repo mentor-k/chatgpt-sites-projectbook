@@ -1832,6 +1832,32 @@
       ],
       "programUrl": "/workshops/",
       "searchQuestion": "메일 한 통에 여러 업무가 섞일 때 AI 요청 분해로 남은 일을 어떻게 확인하는가?"
+    },
+    {
+      "id": 71,
+      "slug": "ai-meeting-action-owner",
+      "category": "조직·AX",
+      "title": "팀장 AI 담당자 정리, 말한 사람이 실행자로 적히면 맡겠다는 근거를 찾아라",
+      "audience": "회의 후 업무 담당을 정리하는 팀장 및 교육담당자",
+      "focus": "가상 전시 표지 교체 회의에서 제안자·자료 제공자·실행 담당을 구별하고 명시된 인수 근거를 대조한다.",
+      "program": "맞춤형 AI 특강·워크숍",
+      "primaryKeyword": "AI 담당자 정리",
+      "targetKeywords": [
+        "팀장",
+        "교육담당자"
+      ],
+      "problemKeywords": [
+        "말한 사람",
+        "실행자"
+      ],
+      "coverPose": "한 손으로 이름 없는 업무 카드 앞에 빈 명패 받침을 세우고 다른 손으로 발언자 이름표를 옆의 대화 기록 레일로 밀어 옮기기",
+      "deliverables": [
+        "발언·담당 근거 대조표",
+        "미배정 업무 확인 질문",
+        "인수 근거가 있는 실행 목록"
+      ],
+      "programUrl": "/workshops/",
+      "searchQuestion": "회의에서 말한 사람을 실행자로 적지 않으려면 AI 담당자 정리에서 무엇을 확인해야 하는가?"
     }
   ]
 }
