@@ -1858,6 +1858,32 @@
       ],
       "programUrl": "/workshops/",
       "searchQuestion": "회의에서 말한 사람을 실행자로 적지 않으려면 AI 담당자 정리에서 무엇을 확인해야 하는가?"
+    },
+    {
+      "id": 72,
+      "slug": "ai-change-rate-base-check",
+      "category": "조직·AX",
+      "title": "실무자 AI 증감률 검산, 같은 비율로 늘렸다 줄여도 원래 수량은 아니다",
+      "audience": "수량 조정안과 증감 설명을 작성하는 실무자 및 교육담당자",
+      "focus": "가상의 실습 카드 준비 수량을 늘린 뒤 줄이는 과정에서 단계별 기준 수량을 밝히고 목표 수량으로 되돌리는 조정과 구별한다.",
+      "program": "맞춤형 AI 특강·워크숍",
+      "primaryKeyword": "AI 증감률 검산",
+      "targetKeywords": [
+        "실무자",
+        "교육담당자"
+      ],
+      "problemKeywords": [
+        "같은 비율",
+        "원래 수량"
+      ],
+      "coverPose": "한 손으로 탁상 주판의 구슬을 밀고 다른 손으로 접이식 수량 기록판의 중간 면을 펼치기",
+      "deliverables": [
+        "단계별 기준 수량표",
+        "목표 수량 복귀 계산본",
+        "증감 설명 대조 기록"
+      ],
+      "programUrl": "/workshops/",
+      "searchQuestion": "같은 비율로 늘리고 줄였는데 원래 수량과 다를 때 AI 증감률 검산에서 무엇을 확인하는가?"
     }
   ]
 }
