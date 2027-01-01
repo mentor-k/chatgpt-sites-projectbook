@@ -1884,6 +1884,32 @@
       ],
       "programUrl": "/workshops/",
       "searchQuestion": "같은 비율로 늘리고 줄였는데 원래 수량과 다를 때 AI 증감률 검산에서 무엇을 확인하는가?"
+    },
+    {
+      "id": 73,
+      "slug": "ai-answer-key-option-link",
+      "category": "강사·교육 설계",
+      "title": "강사 AI 정답지 검수, 보기 순서가 바뀌면 번호보다 답의 내용을 따라가라",
+      "audience": "학습 확인용 문제지와 해설을 편집하는 강사 및 교육담당자",
+      "focus": "가상 체험 안내문 문항의 선택지 순서를 바꾼 뒤 정답 내용·근거·표시 번호가 같은 보기를 가리키는지 최종 배포본에서 대조한다.",
+      "program": "맞춤형 AI 특강·워크숍",
+      "primaryKeyword": "AI 정답지 검수",
+      "targetKeywords": [
+        "강사",
+        "교육담당자"
+      ],
+      "problemKeywords": [
+        "보기 순서",
+        "정답 번호"
+      ],
+      "coverPose": "한 손으로 탁상 카드 홀더의 번호 탭을 밀고 다른 손으로 정답 내용 카드를 가로 집게에 끼우기",
+      "deliverables": [
+        "문항·보기·정답 연결표",
+        "배열 변경 대조본",
+        "배포본 채점 확인 기록"
+      ],
+      "programUrl": "/workshops/",
+      "searchQuestion": "강사가 보기 순서를 바꾼 뒤 AI 정답지 검수에서 정답 번호와 해설을 어떻게 맞추는가?"
     }
   ]
 }
